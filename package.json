@@ -1,0 +1,15 @@
+{
+  "name": "packetscope",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Real-time market-data feed observability: trace every packet from a simulated exchange through UDP, a feed gateway, MongoDB and WebSocket to the browser.",
+  "scripts": {
+    "setup": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -k -n api,web -c magenta,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "build": "npm --prefix client run build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

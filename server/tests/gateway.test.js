@@ -1,7 +1,7 @@
 import dgram from 'node:dgram';
 import { Packet } from '../src/models/Packet.js';
 import { Gateway } from '../src/feed/Gateway.js';
-import { encode, decode, MsgType, FLAG_RETRANSMIT, nowMicros, setFlags } from '../../shared/protocol.js';
+import { encode, decode, MsgType, FLAG_RETRANSMIT, nowMicros, setFlags, stampSendTs } from '../../shared/protocol.js';
 import { setupDB, clearDB, teardownDB, waitFor } from './helpers.js';
 
 // A fake exchange: sends frames to the gateway over real UDP and answers
@@ -17,6 +17,7 @@ async function fakeExchange(gateway) {
     for (let s = req.from; s <= req.to; s++) {
       const frame = Buffer.from(sent.get(s));
       setFlags(frame, FLAG_RETRANSMIT);
+      stampSendTs(frame, nowMicros()); // like the real exchange: sendTs = time of the resend
       sock.send(frame, gateway.feedPort, '127.0.0.1');
     }
   });

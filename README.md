@@ -274,15 +274,9 @@ Of more than 1,000 gaps in that run, every one was reordered or recovered, and n
 
 ## AI development experience (Code0)
 
-<!--
-  Fill this in from tasks you actually did with Code0 in VS Code.
-  For each: what you used it for, how it helped, what you checked yourself, the result.
--->
-
-_To be written._
-
 | # | Task | How Code0 helped | What I verified myself | Outcome |
 |---|------|------------------|------------------------|---------|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 | Understand `server/src/feed/sequencer.js` | Explained how the sequencer handles out-of-order packets, detects missing sequence numbers, buffers incoming packets, requests retransmission, and declares packets lost after a timeout. | Reviewed the explanation against the sequencer implementation, including the handling of missing packets and buffered packets. | Gained a clearer understanding of packet sequencing, gap detection, retransmission, and recovery. |
+| 2 | Write tests for `server/src/metrics/LatencyWindow.js` | Generated a Jest test file covering p50/p99 percentile calculations, nearest-rank logic, ring-buffer wraparound, stale entries, and edge cases. | Ran `npm test`. Confirmed that some existing test suites passed. Identified an incorrect expectation in the generated wraparound test, and MongoDB setup timeouts affecting the API and gateway tests. | Generated additional test coverage and identified issues requiring correction. Full test verification remains pending. |
+| 3 | Add a `?symbol=` filter to `GET /api/packets` | Inspected the packet controller, Zod schemas, and existing Supertest tests. Identified that symbol filtering, validation against known symbols, and test coverage were already implemented. | Reviewed the existing controller logic, Zod validation, and Supertest cases for valid and invalid symbols. | Confirmed that the requested functionality was already present. Code0 avoided unnecessary duplicate changes. |
+| 4 | Performance review of `server/src/store/PacketWriter.js` | Reviewed batch flushing using `insertMany` and `updateMany`. Identified potential risks involving queue overflow, sequential database operations, duplicate-key handling, timestamp consistency, batch sizing, retries, and atomicity. | Examined the suggested risks against the existing implementation and considered which improvements were appropriate for reliability and performance. | Identified potential bottlenecks and data-consistency risks, along with possible improvements such as back-pressure, retry handling, and better error management. |
